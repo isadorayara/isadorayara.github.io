@@ -1,132 +1,508 @@
 @charset "UTF-8";
 
 
+/* ===============================
+FONTS
+=============================== */
 
-/* keeping light mode */
-html, body {
-  background-color: #ffffff;
+@font-face {
+    font-family: "Orpheus Pro";
+    src: url("https://db.onlinewebfonts.com/t/2aea0ac500c896188f9ad191c231029c.woff2") format("woff2"),
+         url("https://db.onlinewebfonts.com/t/2aea0ac500c896188f9ad191c231029c.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
 
-  font-synthesis: none;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@font-face {
+    font-family: "Adobe Garamond Pro";
+    src: url("AGaramondPro-Regular.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
 
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
+@font-face {
+    font-family: "Adobe Garamond Pro";
+    src: url("AGaramondPro-Italic.woff") format("woff");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Adobe Garamond Pro";
+    src: url("AGaramondPro-Bold.woff") format("woff");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Adobe Garamond Pro";
+    src: url("AGaramondPro-BoldItalic.woff") format("woff");
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
 }
 
 
-/* ALL NORMAL TEXT */
+/* ===============================
+LIGHT MODE
+=============================== */
+
+html {
+    color-scheme: light;
+}
+
+html, body {
+    background-color: #ffffff;
+    color: #222;
+
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+
+/* ===============================
+BODY TEXT
+=============================== */
 
 body {
-  font-family: "Inconsolata", monospace;
-  font-weight: 100;
-  font-size: 1.3rem;
-  line-height: 1.7;
+    font-family: "Adobe Garamond Pro", serif;
+    font-weight: 400;
+    font-size: 1.3rem;
+    line-height: 1.7;
+}
+
+p,
+li,
+blockquote {
+    font-size: 1.3rem;
+    line-height: 1.7;
+}
+
+strong, b {
+    font-weight: 700;
+}
+
+em, i {
+    font-style: italic;
 }
 
 
-/* TITLES */
+/* ===============================
+CENTER THE HOMEPAGE
+REMOVE TUFTE ASYMMETRICAL PADDING
+=============================== */
+
+body.home-page,
+body.split-page {
+    width: 100%;
+    max-width: none;
+
+    margin: 0 auto;
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+
+/* ===============================
+HEADINGS
+=============================== */
 
 h1,
 h2,
 h3 {
-  font-family: "Roboto Mono", monospace;
-  font-weight: 100 !important;
-  font-style: normal;
-  font-size: 1.3rem;
+    font-family: "Orpheus Pro", serif;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.3;
 }
 
 h1 {
-  letter-spacing: 0.02em;
+    font-size: 2rem;
+    letter-spacing: 0.01em;
+}
+
+h2 {
+    font-size: 1.7rem;
+}
+
+h3 {
+    font-size: 1.4rem;
 }
 
 
-/* NORMAL LINKS */
+/* ===============================
+LINKS
+=============================== */
 
-a {
-  font-family: "Inconsolata", monospace;
-  font-weight: 100 !important;
-  font-style: normal;
-  font-size: 1.3rem;
-  text-decoration-thickness: from-font;
+a,
+a:link,
+a:visited {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+
+    text-shadow: none !important;
+    background-image: none !important;
+
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: #777;
 }
 
 
-/* SITE TITLE + NAV + SPECIAL HOME LINKS */
+/* ===============================
+SITE HEADER
+=============================== */
 
-.site-title a,
-.site-nav a,
-.center-links a {
-  font-family: "Roboto Mono", monospace;
-  font-weight: 100 !important;
-  letter-spacing: 0em;
-  font-style: normal !important;
-  text-shadow: none !important;
+.site-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    margin: 0 auto;
+    padding: 3rem 1.5rem 2rem;
+
+    text-align: center;
+    gap: 0;
 }
 
 
-/* if you use strong / b */
+/* NAME */
 
-strong,
-b {
-  font-family: "Inconsolata", monospace;
-  font-weight: 100;
+.site-title {
+    font-family: "Adobe Garamond Pro", serif;
+    font-size: 3rem;
+    font-weight: 300;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    margin: 0;
+    text-align: center;
 }
+
+.site-title a {
+    font-family: "Adobe Garamond Pro", serif;
+    font-weight: 300;
+    font-size: inherit;
+    
+    text-decoration: none !important;
+    background: none !important;
+}
+
+
+/* SUBTITLE */
+
+.site-subtitle {
+    font-family: "Adobe Garamond Pro", serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    font-style: italic;
+
+    margin-top: 0.4rem;
+    line-height: 1.4;
+
+    text-align: center;
+}
+
+
+/* NAVIGATION */
+
+.site-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 2.5rem;
+    margin-top: 1.8rem;
+}
+
+.site-nav a {
+    font-family: "Adobe Garamond Pro", serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+
+    color: #333;
+    text-decoration: none !important;
+}
+
+.site-nav a:hover {
+    text-decoration: underline !important;
+}
+
+
+/* ===============================
+HOMEPAGE GENERAL LAYOUT
+=============================== */
+
+.home-content {
+    width: 75%;
+    max-width: 900px;
+
+    margin: 0 auto;
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+
+/* ===============================
+HOMEPAGE IMAGE
+=============================== */
+
+.home-image {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 1.5rem auto 0;
+    padding: 0;
+}
+
+.home-image img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    margin: 0 auto;
+}
+
+
+/* ===============================
+HOMEPAGE INTRODUCTION
+=============================== */
 
 .home-intro {
+    width: 100%;
+    max-width: 850px;
 
-  max-width: 600px;          
-  margin-left: auto;         
-  margin-right: 14vw;         
+    margin: 3rem auto;
+    padding: 0;
 
-  margin-top: -5rem;
-  margin-bottom: -2rem;
+    text-align: center;
+}
 
-  text-align: right;
+.home-intro h1 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
 }
 
 .home-intro p {
-  font-family: "Inconsolata", monospace;
-  font-weight: 80;
-  font-style: normal;
-  font-size: 1.3rem;
-  line-height: 1;
-  margin: 0;
+    width: 100%;
+    max-width: none;
+
+    font-family: "Adobe Garamond Pro", serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    line-height: 1.7;
+
+    margin: 0 auto 1.2rem;
+
+    text-align: center;
 }
-/* image home */
+
+
+/* BUTTON POSITION */
+
+.button-wrapper {
+    margin-top: 1.8rem;
+    text-align: center;
+}
+
+
+/* ===============================
+HOMEPAGE VIDEO
+=============================== */
+
+.home-video {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 3rem auto;
+    padding: 0;
+}
+
+.home-video video {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    margin: 0 auto;
+}
+
+
+/* ===============================
+REUSABLE SPLIT SECTIONS
+MEDIA LEFT / MEDIA RIGHT
+=============================== */
+
+/* Shared centered container for other pages */
+.split-content {
+    width: calc(100% - 8rem);
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Both section layouts use the same structure */
+.split-section {
+    --media-width: 320px;
+    --section-gap: clamp(2rem, 5vw, 5rem);
+
+    display: grid;
+    align-items: center;
+    gap: var(--section-gap);
+
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto 5rem;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.split-section:first-child {
+    margin-top: 2rem;
+}
+
+/* Image or video on the left */
+.split-section.media-left {
+    grid-template-columns: minmax(0, var(--media-width)) minmax(0, 1fr);
+    grid-template-areas: "media text";
+}
+
+/* Image or video on the right */
+.split-section.media-right {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--media-width));
+    grid-template-areas: "text media";
+}
+
+.split-media {
+    grid-area: media;
+    width: 100%;
+    min-width: 0;
+}
+
+.split-media img,
+.split-media video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+.split-text {
+    grid-area: text;
+    min-width: 0;
+    text-align: left;
+    overflow-wrap: break-word;
+}
+
+.split-text h1,
+.split-text h2,
+.split-text h3 {
+    margin: 0 0 1.1rem;
+}
+
+/* Override Tufte paragraph widths within the split sections */
+.split-text p {
+    width: 100%;
+    max-width: none;
+    margin: 0 0 1rem;
+    font-size: 1.3rem;
+    line-height: 1.7;
+    text-align: left;
+}
+
+.split-text .button-wrapper {
+    margin-top: 1.5rem;
+    text-align: left;
+}
+
+
+/* ===============================
+ALBUM BLOCKS
+=============================== */
 
 .album-block {
-  display: flex;
-  align-items: flex-start;
-  gap: 2rem;
-  margin-top: 3rem;
+    display: flex;
+    align-items: flex-start;
+
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.album-image {
+    min-width: 0;
 }
 
 .album-image img {
-  max-width: 170px;
-  opacity: 0.95;
-  height: auto;
-  display: block;
+    max-width: 170px;
+    width: 100%;
+    height: auto;
+
+    opacity: 0.95;
+    display: block;
 }
 
 .album-info {
-  max-width: 460px;
-  margin-left: 8rem;
+    max-width: 460px;
+    min-width: 0;
+    margin-left: 8rem;
 }
 
 .album-title {
-  margin-top: 0;
-  margin-bottom: 1rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
 }
+
 .album-info iframe {
-  width: 100%;
-  max-width: 400px;
-  height: 340px;
+    width: 100%;
+    max-width: 400px;
+    height: 340px;
 }
+
 .album-block h1,
 .album-block h2 {
-  margin-top: 0;
-  margin-bottom: 0.4rem;
+    margin-top: 0;
+    margin-bottom: 0.4rem;
+}
+
+
+/* ===============================
+IMAGE STYLES
+=============================== */
+
+/* Subtle rounded corners for images and local videos */
+img,
+video {
+    border-radius: 6px;
+}
+
+.small-image {
+    max-width: 460px;
+    width: 100%;
+    height: auto;
+    opacity: 0.95;
 }
 
 .center-image-wrapper {
@@ -134,20 +510,55 @@ b {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
     min-height: 80vh;
     text-align: center;
 }
 
 .center-image-wrapper img {
     max-width: 400px;
+    width: 100%;
     height: auto;
     margin-bottom: 2rem;
 }
 
-/* home links */
+.center-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 80vh;
+    padding: 2rem;
+    position: relative;
+}
+
+.center-image {
+    max-width: 380px;
+    height: auto;
+    margin-left: 60px;
+}
+
+.center-links {
+    margin-right: 40px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.7rem;
+    text-align: right;
+}
+
+.center-links a {
+    font-family: "Adobe Garamond Pro", serif;
+    font-size: 1.3rem;
+    line-height: 1.5;
+    color: #333;
+}
+
 .image-links {
     display: flex;
     flex-direction: column;
+
     gap: 0.5rem;
     font-size: 1.3rem;
 }
@@ -156,145 +567,15 @@ b {
     color: #333;
 }
 
-.image-links a:hover {
-    text-decoration: underline;
-}
 
-.small-image {
-  max-width: 460px;
-  opacity: 0.95;
-}
-/* nav menu */
-
-title 
-nav {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    margin-top: 2rem;
-}
-
-nav a {
-    
-    font-size: 1rem;
-    color: #555;
-    text-decoration: none;
-}
-
-nav a:hover {
-    color: black;
-}
-
-.site-header {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    padding: 5rem;
-}
-
-/* name */
-.site-title {
-    grid-column: 2;
-    display: flex;
-    font-family: "Roboto Mono", monospace;
-    font-weight: 200;
-    font-style: normal;
-    font-size: 1.3rem;
-    text-decoration: none;
-    color: black;
-    grid-column: 1;
-}
-
-.site-title a {
-    font-family: "Roboto Mono", monospace;
-    font-weight: 100 !important;
-    font-style: normal !important;
-    text-decoration: none !important;
-    background: none !important;
-}
-/* nav menu place */
-.site-nav {
-    grid-column: 2;
-    display: flex;
-    justify-content: center;
-    gap: 2.8rem;
-}
-
-/* nav menu size */
-.site-nav a {
-    font-size: 1rem;
-}
-
-
-.center-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 80vh;
-    padding: 2rem;
-    position: relative;
-}
-
-/* image place */
-.center-image {
-    max-width: 380px;
-    height: auto;
-    margin-left: 60px; /* margin */
-}
-
-/* links */
-.center-links {
-    margin-right: 40px;  /* a bit more left */
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-    text-align: right;
-
-}
-
-.center-links a {
-    font-family: "Roboto Mono", monospace;
-    font-weight: 100 !important;
-    font-style: normal;
-    font-size: 1.3rem;
-    line-height: 1.5;
-    color: #333;
-}
-
-.center-links a:hover {
-    text-decoration: underline;
-}
-
-/* nav */
-nav {
-    display: flex;
-    justify-content: center;
-    gap: 2.5rem;
-    margin-top: 2rem;
-}
-
-nav a {
-    text-decoration: none;
-    font-size: 1rem;
-    color: #444;
-}
-
-nav a:hover {
-    color: black;
-}
-
-.site-footer {
-    text-align: left;
-    padding: 3rem 3rem 2rem;
-    font-size: 1rem;
-    color: #333;
-}
-
+/* ===============================
+VIDEO — OTHER PAGES
+=============================== */
 
 .video-section {
     max-width: 1100px;
     margin: 4rem auto;
-    padding: 4;
+    padding: 0;
 }
 
 .video-wrapper {
@@ -320,56 +601,73 @@ nav a:hover {
     display: block;
 }
 
+
+/* ===============================
+TUFTE MARGIN NOTES
+=============================== */
+
 .marginfigure img {
     max-width: 100%;
     height: auto;
-    position: right;
 }
+
+.marginnote,
+.sidenote {
+    font-family: "Adobe Garamond Pro", serif;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+
+/* ===============================
+BUTTONS
+=============================== */
 
 .minimal-button,
-.minimal-button:link,
-.minimal-button:visited {
+a.minimal-button,
+a.minimal-button:link,
+a.minimal-button:visited {
 
-  font-family: "Inconsolata", monospace;
-  font-size: 1.2rem;
+    font-family: "Adobe Garamond Pro", serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    font-style: normal;
 
-  padding: 10px 18px;
+    letter-spacing: 0.02em;
 
-  border: 1px solid #222;
-  background: transparent;
+    padding: 10px 20px;
 
-  color: #222;
-  text-decoration: none !important;
-  background-image: none !important;
-  text-shadow: none !important;
+    border: 1px solid #444;
+    background: transparent;
+    border-radius: 0;
 
-  font-weight: 100 !important;
-  font-style: normal;
+    color: #333;
 
-  display: inline-block;
-  cursor: pointer;
+    text-decoration: none !important;
+    background-image: none !important;
+    text-shadow: none !important;
 
-  transition: all 0.25s ease;
+    display: inline-block;
+    cursor: pointer;
+
+    transition: background 0.25s ease,
+                color 0.25s ease;
 }
 
-
-/* REMOVE TUFTE LINK EFFECTS */
 .minimal-button::after {
-  content: none !important;
+    content: none !important;
+    display: none !important;
 }
 
-.minimal-button:hover {
-  background: #222;
-  color: #fff !important;
-  text-decoration: none !important;
+.minimal-button:hover,
+a.minimal-button:hover {
+    background: #333;
+    color: #ffffff;
 }
 
-.minimal-button:active,
-.minimal-button:focus {
-  background: #222;
-  color: #fff !important;
-  font-weight: 100 !important;
-  outline: none;
+.minimal-button:focus-visible {
+    outline: 1px solid #333;
+    outline-offset: 4px;
 }
 
 
@@ -378,118 +676,238 @@ BOOKING FORM
 =============================== */
 
 .booking-form {
-  max-width: 720px;
-  margin-top: 2.5rem;
+    max-width: 720px;
+    margin-top: 2.5rem;
 }
 
 .booking-form label {
-  display: block;
-  margin-top: 1.6rem;
-  margin-bottom: 0.3rem;
+    display: block;
 
-  font-family: "Inconsolata", monospace;
-  font-size: 1.2rem;
+    margin-top: 1.6rem;
+    margin-bottom: 0.3rem;
+
+    font-family: "Adobe Garamond Pro", serif;
+    font-size: 1.3rem;
 }
 
 .booking-form input,
 .booking-form textarea {
-  width: 100%;
-  max-width: 520px;
+    width: 100%;
+    max-width: 520px;
+    box-sizing: border-box;
 
-  padding: 10px 14px;
+    padding: 10px 14px;
 
-  font-family: "Inconsolata", monospace;
-  font-size: 1.2rem;
+    font-family: "Adobe Garamond Pro", serif;
+    font-size: 1.3rem;
 
-  border: 1px solid #bbb;
-  background: transparent;
-
-  outline: none;
+    border: 1px solid #bbb;
+    border-radius: 0;
+    background: transparent;
+    color: #222;
 }
 
 .booking-form textarea {
-  min-height: 120px;
-  resize: vertical;
+    min-height: 120px;
+    resize: vertical;
 }
 
 .booking-form input:focus,
 .booking-form textarea:focus {
-  border-color: #222;
+    border-color: #222;
 }
 
-/* spacing between sections */
 .booking-section {
-  margin-top: 2.8rem;
+    margin-top: 2.8rem;
 }
 
-/* submit button alignment */
 .booking-submit {
-  margin-top: 2.2rem;
+    margin-top: 2.2rem;
 }
 
 
+/* ===============================
+NEWSLETTER
+=============================== */
 
+.newsletter-text {
+    font-family: "Adobe Garamond Pro", serif;
+    font-style: italic;
+    font-size: 1.2rem;
 
-.newsletter-text{
-  font-family: "Inconsolata", monospace;
-  font-size: 1.1rem;
-  margin-bottom: 1rem;
+    margin-bottom: 1rem;
 }
 
-.newsletter-form{
-  display:flex;
-  justify-content:center;
-  gap:0.9rem;
-  margin-bottom:2rem;
+.newsletter-form {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 0.9rem;
+    margin-bottom: 2rem;
 }
 
-.newsletter-form input{
-  font-family: "Inconsolata", monospace;
-  font-size:1.3rem;
-  padding:10px 16px;
-  border:1px solid #bbb;
-  background:transparent;
-  width:220px;
+.newsletter-form input {
+    font-family: "Adobe Garamond Pro", serif;
+    font-size: 1.3rem;
+
+    padding: 10px 16px;
+    border: 1px solid #bbb;
+    background: transparent;
+
+    width: 220px;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
-.newsletter-form button{
-  font-family: "Inconsolata", monospace;
-  font-size:1.3rem;
-  padding:10px 16px;
-  border:1px solid #222;
-  background:transparent;
-  cursor:pointer;
+.newsletter-form button {
+    font-family: "Roboto Mono", monospace;
+    font-size: 0.85rem;
+    font-weight: 300;
+
+    padding: 10px 16px;
+    border: 1px solid #444;
+    background: transparent;
+    cursor: pointer;
 }
 
-.newsletter-form button:hover{
-  background:#222;
-  color:white;
+.newsletter-form button:hover {
+    background: #333;
+    color: white;
 }
 
 
-/* responsive */
+/* ===============================
+FOOTER
+=============================== */
+
+.site-footer {
+    width: 100%;
+    box-sizing: border-box;
+
+    margin: 0 auto;
+    padding: 3rem 1rem 2rem;
+
+    text-align: center;
+
+    font-family: "Adobe Garamond Pro", serif;
+    font-size: 1.4rem;
+    color: #555;
+}
+
+.site-footer p {
+    width: 100%;
+    max-width: none;
+
+    margin: 1rem auto;
+
+    font-size: 1.4rem;
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+
+/* ===============================
+RESPONSIVE — MEDIUM SCREENS
+=============================== */
 
 @media (max-width: 1100px) {
 
-  .album-block {
-    flex-wrap: wrap;
-    gap: 2rem;
-  }
+    .album-block {
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
 
-  .album-info {
-    max-width: 50%;
-  }
+    .album-info {
+        max-width: 100%;
+        margin-left: 0;
+    }
 
 }
 
 
-@media (max-width: 550px) {
+/* ===============================
+RESPONSIVE — MOBILE
+=============================== */
+
+@media (max-width: 760px) {
+
+    body.home-page,
+    body.split-page {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .site-header {
+        padding: 2.5rem 1rem 1.5rem;
+    }
+
+    .site-title {
+        font-size: 2.5rem;
+    }
+
+    .site-subtitle {
+        font-size: 1.3rem;
+    }
+
+    .site-nav {
+        gap: 1.3rem;
+        margin-top: 1.5rem;
+    }
+
+    .site-nav a {
+        font-size: 1.2rem;
+    }
+
+    .home-content {
+        width: calc(100% - 3rem);
+    }
+
+    .home-image {
+        margin-top: 1rem;
+    }
 
     .home-intro {
-    margin-right: auto;
-    margin-left: auto;
-    text-align: right;
-    padding: 0 1.5rem;
+        width: 100%;
+        margin: 2rem auto;
+    }
+
+    .home-intro h1 {
+        font-size: 1.7rem;
+    }
+
+    .home-intro p {
+        font-size: 1.3rem;
+    }
+
+    .home-video {
+        margin: 2rem auto;
+    }
+
+    /* Stack both section types on smaller screens */
+    .split-content {
+        width: calc(100% - 3rem);
+    }
+
+    .split-section.media-left,
+    .split-section.media-right {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "media"
+            "text";
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .split-media {
+        max-width: var(--media-width);
+        margin: 0 auto;
+    }
+
+    .split-text h1 {
+        font-size: 1.7rem;
     }
 
     .center-wrapper {
@@ -504,6 +922,12 @@ BOOKING FORM
         align-items: center;
     }
 
+    .center-image {
+        order: 1;
+        margin: 0 0 1.5rem 0;
+        max-width: 80vw;
+    }
+
     .album-block {
         flex-direction: column;
     }
@@ -511,39 +935,25 @@ BOOKING FORM
     .album-info {
         margin-left: 0;
         width: 100%;
-    }
-
-    .album-image img {
-        width: 30%;
-        max-width: 400%;
-    }
-
-    .album-info iframe {
-        width: 100%;
         max-width: 100%;
     }
 
-    .center-image {
-        order: 1;
-        margin: 0 0 1.5rem 0;
-        max-width: 80vw;
+    .album-image img {
+        width: 100%;
+        max-width: 170px;
     }
 
-    nav {
-        flex-wrap: wrap;
-        gap: 2.2rem;
+    .album-info iframe {
+        width: 100% !important;
+        max-width: 100%;
     }
 
-    .site-header {
-        flex-direction: column;
-        gap: 2rem;
-    }
-
-      .marginnote {
+    .marginnote {
         display: block !important;
         float: none;
+
         margin: 1.5rem 0;
-        width: 70%;
+        width: 100%;
     }
 
     .marginnote img {
@@ -554,83 +964,63 @@ BOOKING FORM
 
 }
 
-/* @media (prefers-color-scheme: dark) {
-  html, body {
-    background-color: #ffffff !important;
-    color: #111 !important;
-  }
+/* WIDER CONTENT AREA */
 
-  * {
-    font-synthesis: none !important;
-  }
-} */
+.home-content,
+.split-content {
+    width: calc(100% - 4rem);
+    max-width: 1300px;
+    margin: 0 auto;
+}
 
-@media (prefers-color-scheme: dark) {
-  html, body {
-    background-color: #ffffff !important;
-    color: #111 !important;
-  }
+.split-section {
+    max-width: none;
+}
 
-  * {
-    font-synthesis: none !important;
-  }
+/* LANGUAGE SELECTOR IN NAVIGATION */
 
-  a,
-  a:visited,
-  a:hover,
-  a:active {
-    color: #333 !important;
-    font-weight: 80 !important;
-    text-shadow: none !important;
-    -webkit-text-fill-color: #333 !important;
-  }
+.site-nav a.language-switch {
+    font-size: 1.3rem;
+    color: #474646;
 
-  a::after {
-    opacity: 0.25 !important;
-  }
+    border-left: 1px solid #767373;
+    padding-left: 1.1rem;
+    margin-left: -1rem;
+}
+
+.site-nav a.language-switch:hover {
+    color: #222;
+    text-decoration: underline !important;
+}
+
+
+/* LANGUAGE SELECTOR — MOBILE */
+
+@media (max-width: 760px) {
+
+    .site-nav a.language-switch {
+        font-size: 1rem;
+        padding-left: 0.8rem;
+        margin-left: 0;
+    }
+
 }
 
 /* ===============================
-FORCE BUTTON STYLE OVER TUFTE
+KEEP LIGHT MODE IN DARK MODE
 =============================== */
 
-a.minimal-button,
-a.minimal-button:link,
-a.minimal-button:visited {
+@media (prefers-color-scheme: dark) {
 
-  font-family: "Inconsolata", monospace;
-  font-size: 1.3rem;   /* BIGGER BUTTON */
+    html, body {
+        background-color: #ffffff !important;
+        color: #222 !important;
+    }
 
-  padding: 12px 22px;
+    a,
+    a:visited {
+        text-shadow: none !important;
+        background-image: none !important;
+    }
 
-  border: 1px solid #222;
-  background: transparent;
-
-  color: #222 !important;
-
-  text-decoration: none !important;
-  background-image: none !important;
-  text-shadow: none !important;
-
-  display: inline-block;
-  cursor: pointer;
-
-  font-weight: 100 !important;
-}
-
-/* kill tufte underline */
-a.minimal-button::after {
-  content: none !important;
-  display: none !important;
-}
-
-a.minimal-button:hover {
-  background: #222;
-  color: #fff !important;
-}
-
-a.minimal-button:focus,
-a.minimal-button:active {
-  outline: none;
-  color: #fff !important;
 }
